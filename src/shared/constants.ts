@@ -38,6 +38,7 @@ import type {
   WalletEntryType,
   ActivityDirection,
 } from "@/features/wallet/types";
+import type { ProfileStatus } from "@/features/admin/users/types/types";
 
 export const PLACEHOLDER_USERNAME_PATTERN = /^(user_|seed_u)\d+$/;
 
@@ -106,11 +107,13 @@ export const AUCTIONSTATUSOPTIONS: {
   //{ label: "Cancelled", value: "CANCELLED" },
 ];
 
-export const STATUS_PILL: Record<VisibleStatus, string> = {
+export const STATUS_PILL: Record<VisibleStatus | ProfileStatus, string> = {
   ACTIVE: "bg-emerald-100 text-emerald-700",
   SCHEDULED: "bg-sky-100 text-sky-700",
   ENDED: "bg-stone-100 text-stone-500",
   SETTLED: "bg-violet-100 text-violet-700",
+  SUSPENDED: "bg-amber-100 text-amber-700",
+  DEACTIVATED: "bg-stone-100 text-stone-500",
 };
 
 type NotificationConfig = {

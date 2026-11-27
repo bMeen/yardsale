@@ -1,5 +1,3 @@
-//import { Button } from "@/components/ui/button";
-//import { useCancelBid } from "@/features/auction/hooks////////useAuctionBid";
 import UserAvatar from "@/components/UserAvatar";
 import { useAuction } from "@/features/auction/hooks/useAuction";
 import type { AuctionDetailsBid } from "@/features/auction/types";
@@ -12,12 +10,6 @@ function Bid({ bid }: { bid: AuctionDetailsBid }) {
 
   const isMine = bid?.bidder.id === user?.profile?.id;
   const isLeading = bid.id === auction?.highest_bid?.id;
-
-  //const isCancelled = bid.status === "CANCELLED";
-  //const { isCancelling, cancel } = useCancelBid();
-  /*   function handleCancel() {
-    cancel({ p_bid_id: bid.id });
-  } */
 
   return (
     <li
@@ -38,11 +30,6 @@ function Bid({ bid }: { bid: AuctionDetailsBid }) {
               Leading
             </span>
           )}
-          {/* {isCancelled && (
-            <span className="bg-destructive/10 text-destructive rounded-full px-1.5 py-0.5 text-[10px] font-semibold">
-              Cancelled
-            </span>
-          )} */}
         </div>
         <p className="text-muted-foreground text-xs">
           {formatTime(new Date(bid.created_at))}
@@ -54,20 +41,6 @@ function Bid({ bid }: { bid: AuctionDetailsBid }) {
         >
           {formatAmount(bid.amount)}
         </p>
-        {/* {isMine &&
-          !isLeading &&
-          !isCancelled &&
-          auction?.status === "ACTIVE" && (
-            <Button
-              disabled={isCancelling}
-              onClick={handleCancel}
-              variant="destructive"
-              className="cursor-pointer"
-              size="xs"
-            >
-              Cancel
-            </Button>
-          )} */}
       </div>
     </li>
   );

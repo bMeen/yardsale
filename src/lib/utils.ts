@@ -26,8 +26,6 @@ export function formatAmount(amount: number): string {
     : `₦${n.toLocaleString("en-NG")}`;
 }
 
-/* export function formatTimeLeft(endsAt: Date) { */
-/* const remaining = endsAt.getTime() - Date.now(); */
 export function formatTimeLeft(remaining: number) {
   if (remaining <= 0) {
     return { label: "Ended", urgent: false };
@@ -111,6 +109,14 @@ export function formatTime(date: Date): string {
   return date.toLocaleDateString("en-NG", {
     day: "numeric",
     month: "short",
+  });
+}
+
+export function formateDate(date: Date): string {
+  return date.toLocaleDateString("en-NG", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
   });
 }
 

@@ -4,7 +4,7 @@ import { Search, X } from "lucide-react";
 import { useSearchParams } from "react-router";
 import { useState, type ChangeEvent } from "react";
 
-function SearchInput() {
+function SearchInput({ placeholder }: { placeholder?: string }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [search, setSearch] = useState(searchParams.get("search") ?? "");
 
@@ -41,11 +41,11 @@ function SearchInput() {
   };
 
   return (
-    <div className="bg-muted flex h-9 items-center gap-2 rounded-xl border border-transparent pr-0.5 pl-3 transition-colors focus-within:bg-white">
+    <div className="bg-muted flex h-10 items-center gap-2 rounded-xl border border-transparent pr-0.5 pl-3 transition-colors focus-within:bg-white">
       <Search size={15} className="text-muted-foreground shrink-0" />
       <input
         type="text"
-        placeholder="Search by title…"
+        placeholder={placeholder ?? "Search by title…"}
         className="flex-1 bg-transparent text-sm outline-none"
         value={search}
         onChange={handleChange}

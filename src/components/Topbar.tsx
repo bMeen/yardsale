@@ -16,7 +16,7 @@ function Topbar() {
       <ul className="flex flex-1 items-center justify-center gap-4">
         {ADMIN_NAVIGATIONS.map((item) => {
           return (
-            <NavLink to={item.href} key={item.id} end>
+            <NavLink to={item.href} key={item.id} end={item.href === "/admin"}>
               {({ isActive }) => (
                 <li
                   className={`flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-colors ${
